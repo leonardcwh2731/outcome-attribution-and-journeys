@@ -6,7 +6,7 @@ from outcome_attribution.stages import Stage
 
 
 def test_cc_is_not_outreach(contact):
-    msg = send(1, to="someone.else@example.com", cc=["pat@example.com"])
+    msg = send(1, to="someone@other.example.com", cc=["pat@northwind.example.com"])
     ev = gather_evidence(mailbox([msg]), contact)
     assert ev.sends == []
     assert strict_ceiling(ev) == Stage.SUGGESTED
@@ -18,7 +18,7 @@ def test_draft_is_not_outreach(contact):
 
 
 def test_send_to_any_known_address_counts(contact):
-    ev = gather_evidence(mailbox([send(1, to="PAT.OLD@example.com")]), contact)
+    ev = gather_evidence(mailbox([send(1, to="PAT@OLDCO.example.com")]), contact)
     assert len(ev.sends) == 1
 
 
@@ -35,7 +35,7 @@ def test_auto_submitted_no_is_a_human_message():
 
 
 def test_bounce_is_flagged_not_a_reply(contact):
-    bounce = reply(1, sender="mailer-daemon@example.com", body="failed: pat@example.com")
+    bounce = reply(1, sender="mailer-daemon@example.com", body="failed: pat@northwind.example.com")
     ev = gather_evidence(mailbox([send(1), bounce]), contact)
     assert ev.bounced and ev.replies == []
 
@@ -62,11 +62,28 @@ def test_standing_meeting_created_before_suggestion_is_not_attributable(contact)
     assert ev.meetings == []
 
 
-def test_new_meeting_counts_but_cancelled_and_big_group_do_not(contact):
-    good = event(3, 8)
-    cancelled = event(4, 9, cancelled=True)
-    crowd = event(5, 10, attendees=("pat@example.com",) + tuple(
-        f"guest{i}@example.com" for i in range(8)))
-    ev = gather_evidence(mailbox([send(1), reply(2)], [good, cancelled, crowd]), contact)
+def test_new_meeting_counts_but_cancelled_does_not(contact):
+    good, cancelled = event(3, 8), event(4, 9, cancelled=True)
+    ev = gather_evidence(mailbox([send(1), reply(2)], [good, cancelled]), contact)
     assert [e.id for e in ev.meetings] == [good.id]
     assert strict_ceiling(ev) == Stage.MEETING
+
+
+def group_call():
+    guests = ("pat@northwind.example.com", "a@acme.example.com", "b@globex.example.com")
+    return event(3, 8, attendees=guests)
+
+
+def test_group_call_without_a_reply_is_not_a_reconnection(contact):
+    ev = gather_evidence(mailbox([send(1)], [group_call()]), contact)
+    assert ev.meetings == []
+
+
+def test_group_call_after_a_reply_still_counts(contact):
+    ev = gather_evidence(mailbox([send(1), reply(2)], [group_call()]), contact)
+    assert len(ev.meetings) == 1
+
+
+def test_one_to_one_booking_without_reply_counts(contact):
+    ev = gather_evidence(mailbox([send(1)], [event(3, 8)]), contact)
+    assert len(ev.meetings) == 1

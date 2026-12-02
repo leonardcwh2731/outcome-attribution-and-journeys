@@ -8,17 +8,19 @@ from typing import Iterable, List, Optional, Protocol
 
 from outcome_attribution.models import CalendarEvent, Contact, Message
 
-ALREADY_TALKING_DAYS = 45  # example value
-GROUP_MEETING_MAX_OUTSIDE_GUESTS = 4  # example value
+ALREADY_TALKING_DAYS = 45  # production value
+GROUP_MEETING_OTHER_ORGS = 2  # production value
 NOT_SENT_LABELS = frozenset({"DRAFT", "SCHEDULED"})
-BOUNCE_SENDERS = ("mailer-daemon", "postmaster")
-AUTO_REPLY_SUBJECT_MARKERS = (
-    "out of office",
-    "automatic reply",
-    "auto-reply",
-    "autoreply",
-    "away from the office",
+BOUNCE_SENDERS = ("mailer-daemon", "postmaster", "mail delivery subsystem")  # production value
+AUTO_REPLY_SUBJECT_MARKERS = (  # production value
+    "automatic reply", "auto-reply", "autoreply", "auto reply",
+    "out of office", "out-of-office", "ooo", "vacation response",
 )
+
+
+def _org(address: str) -> str:
+    """Organisation of an address, taken as its email domain."""
+    return address.rsplit("@", 1)[-1].lower()
 
 
 class Mailbox(Protocol):
@@ -84,12 +86,14 @@ def bounce_for(msg: Message, contact: Contact) -> bool:
 
 
 def meeting_is_attributable(
-    event: CalendarEvent, contact: Contact, client_email: str
+    event: CalendarEvent, contact: Contact, client_email: str, contact_replied: bool = True
 ) -> bool:
-    """A calendar event counts only if it is the contact, newly booked, live and small.
+    """A calendar event counts only if it is the contact, newly booked and live.
 
-    A standing meeting created before the suggestion is not something we caused, and a big
-    group call the contact was pulled into is not a reconnection.
+    A standing meeting created before the suggestion is not something we caused. And when the
+    contact never replied, a call with guests from GROUP_MEETING_OTHER_ORGS or more other
+    organisations means they were pulled into someone else's group call, not reconnected.
+    A one-to-one booking with no email reply still counts.
     """
     if event.cancelled:
         return False
@@ -97,11 +101,11 @@ def meeting_is_attributable(
         return False
     if event.created_at.date() < contact.suggested_on:
         return False
-    outside = [
-        a for a in event.attendees
-        if a.lower() != client_email.lower() and not contact.owns(a)
-    ]
-    return len(outside) <= GROUP_MEETING_MAX_OUTSIDE_GUESTS
+    if contact_replied:
+        return True
+    known = {_org(client_email)} | {_org(e) for e in contact.emails}
+    other_orgs = {_org(a) for a in event.attendees} - known
+    return len(other_orgs) < GROUP_MEETING_OTHER_ORGS
 
 
 @dataclass
@@ -154,7 +158,7 @@ def gather_evidence(mailbox: Mailbox, contact: Contact) -> Evidence:
     bounced = any(bounce_for(m, contact) for m in after)
     meetings = [
         e for e in mailbox.events_with(contact.emails)
-        if meeting_is_attributable(e, contact, client)
+        if meeting_is_attributable(e, contact, client, contact_replied=bool(replies))
     ]
     return Evidence(
         sends=sends,
