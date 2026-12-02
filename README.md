@@ -23,7 +23,7 @@ A single "replied" label also hid how each relationship actually unfolded.
 
 ## How it works
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
     M[("Read Gmail<br/>and Google<br/>Calendar")] --> E["Keep only<br/>real proof"]
     E --> Q["Lower stages<br/>proof can't<br/>support"]
