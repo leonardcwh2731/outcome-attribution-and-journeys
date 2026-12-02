@@ -1,6 +1,6 @@
 # Outcome attribution and journeys: show which suggested contacts led to replies, meetings and deals, with numbers that reconcile
 
-> Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/relationship-digest).
+> Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/veraops).
 
 ## The problem
 Agency founders got a daily list of dormant contacts to reconnect with, but could not see which
