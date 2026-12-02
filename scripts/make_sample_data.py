@@ -13,7 +13,9 @@ from pathlib import Path
 from faker import Faker
 
 OUT = Path(__file__).resolve().parents[1] / "data" / "sample"
-CLIENT = "founder@example.com"
+CLIENT = "founder@studio.example.com"
+COMPANIES = ("acme", "globex", "initech", "hooli", "vandelay", "pied-piper", "soylent",
+             "umbrella", "wonka", "tyrell", "cyberdyne", "oceanic", "massive", "contoso")
 SUGGESTED = datetime(2026, 3, 2, 9, 0)  # every contact was suggested this morning
 
 fake = Faker()
@@ -75,7 +77,7 @@ SCENARIOS = {
     "referral": [
         (1, 10, "send", "Thinking of you, how is the new role?"),
         (4, 9, "reply", "Loving it! Not my budget, but you should talk to my colleague."),
-        (4, 10, "reply", "Looping in the person who runs brand partnerships."),
+        (4, 10, "reply", "Looping in REFEREE, who runs brand partnerships there."),
     ],
     "proposal_lost": [
         (1, 10, "send", "Any projects on the horizon this quarter?"),
@@ -101,9 +103,9 @@ LATE = {
 }
 
 
-def _addr(name: str) -> str:
+def _addr(name: str, company: str = "") -> str:
     first, last = name.lower().split()[:2]
-    return f"{first}.{last}@example.com"
+    return f"{first}.{last}@{company or 'other'}.example.com"
 
 
 def build() -> dict:
@@ -111,7 +113,7 @@ def build() -> dict:
     messages, events, contacts = [], [], []
     for i, (scenario, steps) in enumerate(SCENARIOS.items(), start=1):
         name = f"{fake.first_name()} {fake.last_name()}"
-        email = _addr(name)
+        email = _addr(name, COMPANIES[i - 1])
         pk = f"contact-{i:02d}"
         contacts.append({"pk": pk, "name": name, "emails": [email], "scenario": scenario,
                          "suggested_on": SUGGESTED.date().isoformat()})
@@ -122,6 +124,9 @@ def build() -> dict:
             if kind in ("meet", "standing"):
                 events.append(_event(mid, kind, text, email, when))
                 continue
+            if "REFEREE" in text:
+                referee = f"{fake.first_name()} {fake.last_name()}"
+                text = text.replace("REFEREE", _addr(referee, "partner-co"))
             messages.append(_message(mid, thread, kind, text, email, when))
     return {"client_email": CLIENT, "messages": messages, "events": events}, contacts
 
@@ -137,9 +142,10 @@ def _message(mid: str, thread: str, kind: str, text: str, email: str, when: date
     if kind == "draft":
         msg["labels"] = ["DRAFT"]
     if kind == "cc":
-        msg.update({"to": [_addr(fake.name())], "cc": [email], "subject": "Industry update"})
+        other = _addr(f"{fake.first_name()} {fake.last_name()}")
+        msg.update({"to": [other], "cc": [email], "subject": "Industry update"})
     if kind == "bounce":
-        msg.update({"from": "mailer-daemon@example.com", "to": [CLIENT],
+        msg.update({"from": "mailer-daemon@studio.example.com", "to": [CLIENT],
                     "subject": "Delivery Status Notification",
                     "body": f"{text} Recipient: {email}"})
     return msg

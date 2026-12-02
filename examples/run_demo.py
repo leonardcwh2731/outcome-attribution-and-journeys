@@ -78,6 +78,10 @@ def main() -> None:
         credit = STAGE_LABELS.get(st.reply_stage or "", "-")
         line = f"{name[c.pk]:<21}{st.stage.label:<12}{credit:<19}{'; '.join(st.notes)}"
         print(line.rstrip())
+    print("\nReferrals (credited to the person referred, counted once):")
+    for pk, st in states.items():
+        if pk.startswith("referee:"):
+            print(f"  {pk[len('referee:'):]:<40}{st.stage.label:<10}{'; '.join(st.notes)}")
     rep = log.report(WEEK_5)
     print("\nClient report, week 5:")
     for line in rep.lines():

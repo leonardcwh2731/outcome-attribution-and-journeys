@@ -14,12 +14,21 @@ from outcome_attribution.journey.classifier import (
     classify_thread,
     merge_meeting,
 )
-from outcome_attribution.journey.taxonomy import Box, deal_flags
+from outcome_attribution.journey.taxonomy import Box, deal_flags, referees
 from outcome_attribution.llm import LLMClient
 from outcome_attribution.models import Contact
 from outcome_attribution.momentum import MomentumLog
 from outcome_attribution.reply_stage import credit_first_reply
 from outcome_attribution.stages import Stage, upgrade
+
+
+@dataclass(frozen=True)
+class Referral:
+    """A person introduced to the client by a suggested contact."""
+
+    referee_email: str
+    referred_by: str
+    day: str
 
 
 @dataclass
@@ -38,7 +47,8 @@ def stage_from_evidence(ev: Evidence, journey: List[Box]) -> Stage:
 
     A contact already talking to the client when suggested stays SUGGESTED: what follows is
     their existing conversation, not a reconnection we earned. Replies and meetings need our
-    outreach first. Referral, proposal and closed come from the journey.
+    outreach first. Proposal and closed come from the journey. A referral made by this
+    contact is credited to the person referred, not here.
     """
     if ev.already_talking or not ev.sends:
         return Stage.SUGGESTED
@@ -48,8 +58,6 @@ def stage_from_evidence(ev: Evidence, journey: List[Box]) -> Stage:
     if ev.meetings:
         stage = Stage.MEETING
     flags = deal_flags(journey)
-    if flags["referral"]:
-        stage = upgrade(stage, Stage.REFERRAL)
     if flags["proposal"]:
         stage = upgrade(stage, Stage.PROPOSAL)
     if flags["closed"]:
@@ -74,6 +82,7 @@ class OutcomeScanner:
         self.mailbox = mailbox
         self.llm = llm
         self.log = log
+        self.referrals: Dict[str, Referral] = {}
 
     def scan(self, contact: Contact, state: ContactState, now: datetime) -> ContactState:
         """Scan one contact and return its updated state. Never lowers the stored stage."""
@@ -88,6 +97,8 @@ class OutcomeScanner:
             state.journey = self._update_journey(ev, contact, state, now)
         state.stage = upgrade(state.stage, stage_from_evidence(ev, state.journey))
         state.reply_stage = state.reply_stage or credit_first_reply(ev.sends, ev.replies)
+        for email, day in referees(state.journey):
+            self.referrals.setdefault(email, Referral(email, contact.pk, day))
         if ev.bounced and "bounced" not in state.notes:
             state.notes.append("bounced")
         self._record_momentum(contact, ev, now)
@@ -120,7 +131,20 @@ class OutcomeScanner:
 
     def scan_all(self, contacts: List[Contact], states: Dict[str, ContactState],
                  now: datetime) -> Dict[str, ContactState]:
-        """Scan every contact, creating state for new ones."""
+        """Scan every contact, then credit each referral to the person referred.
+
+        A referee is keyed by email, so one person introduced twice is counted once. If the
+        referee is already a suggested contact, their own stage is upgraded; otherwise they
+        get their own entry in the Referrals stage.
+        """
         for c in contacts:
             states[c.pk] = self.scan(c, states.get(c.pk, ContactState()), now)
+        by_email = {e.lower(): c.pk for c in contacts for e in c.emails}
+        for ref in self.referrals.values():
+            pk = by_email.get(ref.referee_email, f"referee:{ref.referee_email}")
+            state = states.setdefault(pk, ContactState())
+            state.stage = upgrade(state.stage, Stage.REFERRAL)
+            note = f"referred by {ref.referred_by} on {ref.day}"
+            if note not in state.notes:
+                state.notes.append(note)
         return states

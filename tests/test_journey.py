@@ -8,7 +8,7 @@ from outcome_attribution.journey.classifier import (
     classify_thread,
     merge_meeting,
 )
-from outcome_attribution.journey.taxonomy import Box, deal_flags
+from outcome_attribution.journey.taxonomy import Box, deal_flags, referees
 from outcome_attribution.llm import MockLLM, extract_last_json
 
 
@@ -116,6 +116,23 @@ def test_deleted_box_does_not_come_back():
     assert "scheduling" not in [b.key for b in merged]
 
 
-def test_deal_flags_from_journey():
+def test_deal_flags_never_credit_the_referrer():
     flags = deal_flags([Box("reply", "d"), Box("refer_external", "d"), Box("deal_won", "d")])
-    assert flags == {"referral": True, "proposal": True, "closed": True}
+    assert flags == {"proposal": True, "closed": True}
+
+
+REFERRAL = msgs((2, "client", "Hello again."),
+                (3, "contact", "Good to hear from you."),
+                (3, "contact", "Not my area, looping in sam@acme.example.com who runs it."))
+
+
+def test_referee_is_read_from_the_message():
+    boxes = classify_thread(REFERRAL, MockLLM())
+    assert referees(boxes) == [("sam@acme.example.com", "2026-03-03")]
+
+
+def test_invented_referee_address_is_dropped():
+    reply = json.dumps({"phases": [{"key": "refer_external", "start": 2, "end": 2,
+                                    "referee": "ghost@nowhere.example.com"}]})
+    boxes = classify_thread(REFERRAL, FixedLLM(reply))
+    assert referees(boxes) == []

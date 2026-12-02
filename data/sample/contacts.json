@@ -3,7 +3,7 @@
     "pk": "contact-01",
     "name": "David Shaw",
     "emails": [
-      "david.shaw@example.com"
+      "david.shaw@acme.example.com"
     ],
     "scenario": "replied_initial",
     "suggested_on": "2026-03-02"
@@ -12,7 +12,7 @@
     "pk": "contact-02",
     "name": "William Heath",
     "emails": [
-      "william.heath@example.com"
+      "william.heath@globex.example.com"
     ],
     "scenario": "replied_follow_up_1",
     "suggested_on": "2026-03-02"
@@ -21,7 +21,7 @@
     "pk": "contact-03",
     "name": "Curtis Walker",
     "emails": [
-      "curtis.walker@example.com"
+      "curtis.walker@initech.example.com"
     ],
     "scenario": "replied_follow_up_2",
     "suggested_on": "2026-03-02"
@@ -30,97 +30,97 @@
     "pk": "contact-04",
     "name": "Carolyn Hawkins",
     "emails": [
-      "carolyn.hawkins@example.com"
+      "carolyn.hawkins@hooli.example.com"
     ],
     "scenario": "cc_only",
     "suggested_on": "2026-03-02"
   },
   {
     "pk": "contact-05",
-    "name": "Kayla Potter",
+    "name": "Jessica Tate",
     "emails": [
-      "kayla.potter@example.com"
+      "jessica.tate@vandelay.example.com"
     ],
     "scenario": "draft_only",
     "suggested_on": "2026-03-02"
   },
   {
     "pk": "contact-06",
-    "name": "Brenda Allen",
+    "name": "Karen Willis",
     "emails": [
-      "brenda.allen@example.com"
+      "karen.willis@pied-piper.example.com"
     ],
     "scenario": "out_of_office",
     "suggested_on": "2026-03-02"
   },
   {
     "pk": "contact-07",
-    "name": "Christina Rodriguez",
+    "name": "John Mendez",
     "emails": [
-      "christina.rodriguez@example.com"
+      "john.mendez@soylent.example.com"
     ],
     "scenario": "bounced",
     "suggested_on": "2026-03-02"
   },
   {
     "pk": "contact-08",
-    "name": "Lisa Cole",
+    "name": "Daniel Montoya",
     "emails": [
-      "lisa.cole@example.com"
+      "daniel.montoya@umbrella.example.com"
     ],
     "scenario": "meeting",
     "suggested_on": "2026-03-02"
   },
   {
     "pk": "contact-09",
-    "name": "Lisa Jennings",
+    "name": "Shannon Briggs",
     "emails": [
-      "lisa.jennings@example.com"
+      "shannon.briggs@wonka.example.com"
     ],
     "scenario": "proposal_won",
     "suggested_on": "2026-03-02"
   },
   {
     "pk": "contact-10",
-    "name": "Erin Clark",
+    "name": "Gina Shelton",
     "emails": [
-      "erin.clark@example.com"
+      "gina.shelton@tyrell.example.com"
     ],
     "scenario": "referral",
     "suggested_on": "2026-03-02"
   },
   {
     "pk": "contact-11",
-    "name": "John Whitney",
+    "name": "Tina Noble",
     "emails": [
-      "john.whitney@example.com"
+      "tina.noble@cyberdyne.example.com"
     ],
     "scenario": "proposal_lost",
     "suggested_on": "2026-03-02"
   },
   {
     "pk": "contact-12",
-    "name": "Sarah Trujillo",
+    "name": "Linda Key",
     "emails": [
-      "sarah.trujillo@example.com"
+      "linda.key@oceanic.example.com"
     ],
     "scenario": "already_talking",
     "suggested_on": "2026-03-02"
   },
   {
     "pk": "contact-13",
-    "name": "Yvonne Palmer",
+    "name": "William Jones",
     "emails": [
-      "yvonne.palmer@example.com"
+      "william.jones@massive.example.com"
     ],
     "scenario": "standing_meeting",
     "suggested_on": "2026-03-02"
   },
   {
     "pk": "contact-14",
-    "name": "Charles Peterson",
+    "name": "Matthew Grant",
     "emails": [
-      "charles.peterson@example.com"
+      "matthew.grant@contoso.example.com"
     ],
     "scenario": "silent",
     "suggested_on": "2026-03-02"

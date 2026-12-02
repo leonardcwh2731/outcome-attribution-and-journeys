@@ -91,10 +91,19 @@ class Box:
 
 
 def deal_flags(boxes: list[Box]) -> Dict[str, bool]:
-    """Which deal milestones the journey proves: referral, proposal, closed (won)."""
+    """Which deal milestones the journey proves for THIS contact: proposal, closed (won).
+
+    A referral is deliberately absent: it is credited to the person who was referred, not to
+    the contact who made the introduction. See `referees`.
+    """
     keys = {b.key for b in boxes}
     return {
-        "referral": "refer_external" in keys,
         "proposal": bool(keys & {"sent_proposal", "sent_revised_proposal", "deal_won"}),
         "closed": "deal_won" in keys,
     }
+
+
+def referees(boxes: list[Box]) -> list[tuple[str, str]]:
+    """(referee email, day) for every referral box that names the person referred."""
+    return [(b.extra["referee"], b.at) for b in boxes
+            if b.key == "refer_external" and b.extra.get("referee")]

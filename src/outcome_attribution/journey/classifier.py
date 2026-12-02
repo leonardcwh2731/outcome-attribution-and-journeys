@@ -31,6 +31,7 @@ _PROMPT = """You are mapping how a business relationship unfolded over email.
 Classify the WHOLE conversation below into ordered phases. One phase per real-world event.
 Skip small talk. The first phase is the contact's first genuine reply.
 Allowed phase keys: {keys}
+For refer_external, add "referee": the referred person's email address, copied exactly.
 Return JSON only: {{"phases": [{{"key": "...", "start": <msg index>, "end": <msg index>,
 "summary": "<one sentence, at most 14 words>"}}]}}
 
@@ -75,6 +76,9 @@ def classify_thread(messages: Sequence[ThreadMessage], llm: LLMClient) -> List[B
         if start < first_reply:
             continue  # the client's reconnection email is the outreach, not a phase
         _add_box(boxes, key, messages[start].day, messages[end].day, str(item.get("summary", "")))
+        referee = _verified_referee(item, messages[start : end + 1])
+        if key == "refer_external" and referee:
+            boxes[-1].extra["referee"] = referee
 
     if not boxes or boxes[0].key != "reply":
         opener = messages[first_reply]
@@ -83,6 +87,18 @@ def classify_thread(messages: Sequence[ThreadMessage], llm: LLMClient) -> List[B
                             summary="Replied to the outreach."))
     _keep_single_ending(boxes)
     return boxes
+
+
+def _verified_referee(item: dict, span: Sequence[ThreadMessage]) -> str:
+    """The referee address, only if it appears verbatim in a contact message of the phase.
+
+    A model can invent a plausible address. An address nobody wrote is never trusted.
+    """
+    raw = str(item.get("referee") or "").strip().lower()
+    if "@" not in raw:
+        return ""
+    found = any(m.actor == "contact" and raw in m.text.lower() for m in span)
+    return raw if found else ""
 
 
 def _valid_range(start: object, end: object, n: int) -> bool:

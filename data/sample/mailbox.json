@@ -1,5 +1,5 @@
 {
-  "client_email": "founder@example.com",
+  "client_email": "founder@studio.example.com",
   "messages": [
     {
       "id": "m-01-00",
@@ -7,9 +7,9 @@
       "subject": "Catching up",
       "body": "It has been a while. Would love to hear what you are working on.",
       "sent_at": "2026-03-03T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "david.shaw@example.com"
+        "david.shaw@acme.example.com"
       ],
       "cc": []
     },
@@ -19,9 +19,9 @@
       "subject": "Re: Catching up",
       "body": "Great to hear from you! Things are busy here, a new launch.",
       "sent_at": "2026-03-05T15:00:00",
-      "from": "david.shaw@example.com",
+      "from": "david.shaw@acme.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -31,9 +31,9 @@
       "subject": "Catching up",
       "body": "Congrats on the launch. Happy to share a few ideas any time.",
       "sent_at": "2026-03-06T09:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "david.shaw@example.com"
+        "david.shaw@acme.example.com"
       ],
       "cc": []
     },
@@ -43,9 +43,9 @@
       "subject": "Re: Catching up",
       "body": "Could we grab time next week to talk about a project?",
       "sent_at": "2026-03-27T09:00:00",
-      "from": "david.shaw@example.com",
+      "from": "david.shaw@acme.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -55,9 +55,9 @@
       "subject": "Catching up",
       "body": "Saw the news about your team. How are things going?",
       "sent_at": "2026-03-03T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "william.heath@example.com"
+        "william.heath@globex.example.com"
       ],
       "cc": []
     },
@@ -67,9 +67,9 @@
       "subject": "Catching up",
       "body": "Following up in case this got buried.",
       "sent_at": "2026-03-17T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "william.heath@example.com"
+        "william.heath@globex.example.com"
       ],
       "cc": []
     },
@@ -79,9 +79,9 @@
       "subject": "Re: Catching up",
       "body": "Sorry, I was travelling. Yes, let's reconnect soon.",
       "sent_at": "2026-03-19T11:00:00",
-      "from": "william.heath@example.com",
+      "from": "william.heath@globex.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -91,9 +91,9 @@
       "subject": "Catching up",
       "body": "Quick hello after a long time.",
       "sent_at": "2026-03-03T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "curtis.walker@example.com"
+        "curtis.walker@initech.example.com"
       ],
       "cc": []
     },
@@ -103,9 +103,9 @@
       "subject": "Catching up",
       "body": "Bumping this up.",
       "sent_at": "2026-03-17T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "curtis.walker@example.com"
+        "curtis.walker@initech.example.com"
       ],
       "cc": []
     },
@@ -115,9 +115,9 @@
       "subject": "Catching up",
       "body": "Last nudge from me, hope all is well.",
       "sent_at": "2026-03-31T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "curtis.walker@example.com"
+        "curtis.walker@initech.example.com"
       ],
       "cc": []
     },
@@ -127,9 +127,9 @@
       "subject": "Re: Catching up",
       "body": "Thanks for the persistence, good timing actually.",
       "sent_at": "2026-04-01T16:00:00",
-      "from": "curtis.walker@example.com",
+      "from": "curtis.walker@initech.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -139,12 +139,12 @@
       "subject": "Industry update",
       "body": "Looping a few people on this industry update.",
       "sent_at": "2026-03-04T11:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "kimberly.cross@example.com"
+        "krista.kelley@other.example.com"
       ],
       "cc": [
-        "carolyn.hawkins@example.com"
+        "carolyn.hawkins@hooli.example.com"
       ]
     },
     {
@@ -153,9 +153,9 @@
       "subject": "Catching up",
       "body": "Hi, it has been ages. Coffee soon?",
       "sent_at": "2026-03-04T11:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "kayla.potter@example.com"
+        "jessica.tate@vandelay.example.com"
       ],
       "cc": [],
       "labels": [
@@ -168,9 +168,9 @@
       "subject": "Catching up",
       "body": "Hope the year is off to a good start.",
       "sent_at": "2026-03-03T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "brenda.allen@example.com"
+        "karen.willis@pied-piper.example.com"
       ],
       "cc": []
     },
@@ -180,9 +180,9 @@
       "subject": "Automatic reply: Catching up",
       "body": "I am away until the 20th with limited access to email.",
       "sent_at": "2026-03-03T10:00:00",
-      "from": "brenda.allen@example.com",
+      "from": "karen.willis@pied-piper.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": [],
       "headers": {
@@ -195,9 +195,9 @@
       "subject": "Catching up",
       "body": "Long time no talk. Are you still with the team?",
       "sent_at": "2026-03-03T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "christina.rodriguez@example.com"
+        "john.mendez@soylent.example.com"
       ],
       "cc": []
     },
@@ -205,11 +205,11 @@
       "id": "m-07-01",
       "thread_id": "t-07",
       "subject": "Delivery Status Notification",
-      "body": "Delivery failed: the address was not found. Recipient: christina.rodriguez@example.com",
+      "body": "Delivery failed: the address was not found. Recipient: john.mendez@soylent.example.com",
       "sent_at": "2026-03-03T10:00:00",
-      "from": "mailer-daemon@example.com",
+      "from": "mailer-daemon@studio.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -219,9 +219,9 @@
       "subject": "Catching up",
       "body": "Would be great to catch up on what you are planning this year.",
       "sent_at": "2026-03-03T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "lisa.cole@example.com"
+        "daniel.montoya@umbrella.example.com"
       ],
       "cc": []
     },
@@ -231,9 +231,9 @@
       "subject": "Re: Catching up",
       "body": "Yes! Could we grab time next week?",
       "sent_at": "2026-03-04T14:00:00",
-      "from": "lisa.cole@example.com",
+      "from": "daniel.montoya@umbrella.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -243,9 +243,9 @@
       "subject": "Catching up",
       "body": "Your new campaign looks great. Any video needs this spring?",
       "sent_at": "2026-03-03T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "lisa.jennings@example.com"
+        "shannon.briggs@wonka.example.com"
       ],
       "cc": []
     },
@@ -255,9 +255,9 @@
       "subject": "Re: Catching up",
       "body": "Funny you ask, we have a brief coming. Can you share a ballpark?",
       "sent_at": "2026-03-04T12:00:00",
-      "from": "lisa.jennings@example.com",
+      "from": "shannon.briggs@wonka.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -267,9 +267,9 @@
       "subject": "Catching up",
       "body": "Rough range is 30 to 45k depending on scope.",
       "sent_at": "2026-03-05T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "lisa.jennings@example.com"
+        "shannon.briggs@wonka.example.com"
       ],
       "cc": []
     },
@@ -279,9 +279,9 @@
       "subject": "Catching up",
       "body": "Proposal attached for the spring launch, quote attached as well.",
       "sent_at": "2026-03-14T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "lisa.jennings@example.com"
+        "shannon.briggs@wonka.example.com"
       ],
       "cc": []
     },
@@ -291,9 +291,9 @@
       "subject": "Re: Catching up",
       "body": "Looks good, but the budget is tight. Any discount possible?",
       "sent_at": "2026-03-17T11:00:00",
-      "from": "lisa.jennings@example.com",
+      "from": "shannon.briggs@wonka.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -303,9 +303,9 @@
       "subject": "Catching up",
       "body": "Revised proposal attached with a lighter edit package.",
       "sent_at": "2026-03-18T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "lisa.jennings@example.com"
+        "shannon.briggs@wonka.example.com"
       ],
       "cc": []
     },
@@ -315,9 +315,9 @@
       "subject": "Re: Catching up",
       "body": "We're in. Let's do it and kick off next month.",
       "sent_at": "2026-03-22T13:00:00",
-      "from": "lisa.jennings@example.com",
+      "from": "shannon.briggs@wonka.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -327,9 +327,9 @@
       "subject": "Catching up",
       "body": "Thinking of you, how is the new role?",
       "sent_at": "2026-03-03T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "erin.clark@example.com"
+        "gina.shelton@tyrell.example.com"
       ],
       "cc": []
     },
@@ -339,9 +339,9 @@
       "subject": "Re: Catching up",
       "body": "Loving it! Not my budget, but you should talk to my colleague.",
       "sent_at": "2026-03-06T09:00:00",
-      "from": "erin.clark@example.com",
+      "from": "gina.shelton@tyrell.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -349,11 +349,11 @@
       "id": "m-10-02",
       "thread_id": "t-10",
       "subject": "Re: Catching up",
-      "body": "Looping in the person who runs brand partnerships.",
+      "body": "Looping in jason.king@partner-co.example.com, who runs brand partnerships there.",
       "sent_at": "2026-03-06T10:00:00",
-      "from": "erin.clark@example.com",
+      "from": "gina.shelton@tyrell.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -363,9 +363,9 @@
       "subject": "Catching up",
       "body": "Any projects on the horizon this quarter?",
       "sent_at": "2026-03-03T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "john.whitney@example.com"
+        "tina.noble@cyberdyne.example.com"
       ],
       "cc": []
     },
@@ -375,9 +375,9 @@
       "subject": "Re: Catching up",
       "body": "Possibly, we are scoping a product film.",
       "sent_at": "2026-03-04T10:00:00",
-      "from": "john.whitney@example.com",
+      "from": "tina.noble@cyberdyne.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -387,9 +387,9 @@
       "subject": "Catching up",
       "body": "Proposal attached based on what you described.",
       "sent_at": "2026-03-07T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "john.whitney@example.com"
+        "tina.noble@cyberdyne.example.com"
       ],
       "cc": []
     },
@@ -399,9 +399,9 @@
       "subject": "Re: Catching up",
       "body": "Thanks, we decided to go with another vendor this time.",
       "sent_at": "2026-03-21T10:00:00",
-      "from": "john.whitney@example.com",
+      "from": "tina.noble@cyberdyne.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -411,9 +411,9 @@
       "subject": "Re: Catching up",
       "body": "Following up on the invoice from last month.",
       "sent_at": "2026-02-10T10:00:00",
-      "from": "sarah.trujillo@example.com",
+      "from": "linda.key@oceanic.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -423,9 +423,9 @@
       "subject": "Catching up",
       "body": "Circling back on the project we discussed.",
       "sent_at": "2026-03-03T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "sarah.trujillo@example.com"
+        "linda.key@oceanic.example.com"
       ],
       "cc": []
     },
@@ -435,9 +435,9 @@
       "subject": "Re: Catching up",
       "body": "Yes, still on track, will confirm Friday.",
       "sent_at": "2026-03-04T11:00:00",
-      "from": "sarah.trujillo@example.com",
+      "from": "linda.key@oceanic.example.com",
       "to": [
-        "founder@example.com"
+        "founder@studio.example.com"
       ],
       "cc": []
     },
@@ -447,9 +447,9 @@
       "subject": "Catching up",
       "body": "Hope all is well, would love to reconnect.",
       "sent_at": "2026-03-03T10:00:00",
-      "from": "founder@example.com",
+      "from": "founder@studio.example.com",
       "to": [
-        "yvonne.palmer@example.com"
+        "william.jones@massive.example.com"
       ],
       "cc": []
     }
@@ -459,8 +459,8 @@
       "id": "m-08-02",
       "title": "Catch up",
       "attendees": [
-        "founder@example.com",
-        "lisa.cole@example.com"
+        "founder@studio.example.com",
+        "daniel.montoya@umbrella.example.com"
       ],
       "created_at": "2026-03-05T09:00:00",
       "start": "2026-03-10T15:00:00",
@@ -470,8 +470,8 @@
       "id": "m-09-03",
       "title": "Catch up",
       "attendees": [
-        "founder@example.com",
-        "lisa.jennings@example.com"
+        "founder@studio.example.com",
+        "shannon.briggs@wonka.example.com"
       ],
       "created_at": "2026-03-06T09:00:00",
       "start": "2026-03-08T15:00:00",
@@ -481,8 +481,8 @@
       "id": "m-13-01",
       "title": "Monthly industry roundtable",
       "attendees": [
-        "founder@example.com",
-        "yvonne.palmer@example.com"
+        "founder@studio.example.com",
+        "william.jones@massive.example.com"
       ],
       "created_at": "2025-12-02T09:00:00",
       "start": "2026-03-07T09:00:00",
