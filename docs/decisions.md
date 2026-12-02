@@ -43,3 +43,12 @@ and in the momentum log. Otherwise a contact who simply wrote in would count as 
 the suggestion.
 **Trade-off:** a meeting the contact booked straight from a calendar link, with no email from
 the client, is not counted in this version.
+
+## 7. A referral belongs to the person referred
+When a contact introduces the client to someone else, the referred person sits in the
+Referrals stage and the contact who made the introduction keeps their own stage. Crediting
+the referrer made one introduction look like a deal stage for the wrong person, and two
+contacts introducing the same person counted twice. Referees are keyed by email, so each
+person is counted once, and the address must appear verbatim in the contact's message.
+**Trade-off:** a referral made by name only, with no address in the mail, is not credited
+until the address is known.

@@ -2,20 +2,21 @@
 
 ```mermaid
 flowchart TD
-    MB[(Client mailbox<br/>read-only)] --> EV
-    CAL[(Client calendar<br/>read-only)] --> EV
+    MB[(Gmail API<br/>read-only)] --> EV
+    CAL[(Google Calendar API<br/>read-only)] --> EV
     C[Suggested contacts] --> EV
     EV[evidence.gather_evidence<br/>To-line sends, genuine replies,<br/>attributable meetings,<br/>already-talking gate]
     EV --> QC[qc.run_qc<br/>lower unsupported stored stages]
     EV --> RS[reply_stage<br/>credit first reply to<br/>initial / follow-up 1 / 2]
     EV --> TH[thread of sends + replies]
-    TH -->|new mail only| LLM[journey.classify_thread<br/>ONE LLM call per thread]
+    TH -->|new mail only| LLM[journey.classify_thread<br/>ONE Claude Sonnet call per thread]
     LLM --> RULES[code rules: known keys,<br/>open on reply, one box per phase]
     RULES --> MERGE[merge calendar meetings<br/>append-only merge with stored chart<br/>trailing state: who we wait on]
     MERGE --> ST[stage_from_evidence + deal flags<br/>upgrade-only]
     RS --> ST
-    ST --> LOG[(momentum_event<br/>append-only SQLite log)]
+    ST --> LOG[(momentum_event<br/>append-only log<br/>Supabase Postgres in prod,<br/>SQLite here)]
     LOG --> REP[report: totals + arrows<br/>since the last report]
+    ST --> REF[referrals credited<br/>to the referred person]
     REP --> AUD[audit: conservation,<br/>history changed, orphans<br/>reports, never rewrites]
 ```
 
@@ -27,10 +28,14 @@ flowchart TD
      line (Cc and Bcc never count);
    - a **reply** is a message from the contact, after our first send, that is not a bounce,
      not an auto-reply and not a draft;
-   - a **meeting** is a calendar event with the contact, created on or after the suggestion,
-     not cancelled, and not a large group call;
+   - a **meeting** is a calendar event with the contact, created on or after the suggestion
+     and not cancelled. If the contact never replied, a call with guests from 2 or more other
+     organisations is someone else's group call and does not count;
    - the **already-talking gate** fires if the contact wrote to the client in the 45 days
-     before the suggestion (example value). Nothing after that is credited.
+     before the suggestion. Nothing after that is credited.
+
+   The 45-day window, the 2-organisation group gate, the auto-reply subject markers and the
+   bounce senders are the production values.
 2. **QC** (`qc.run_qc`) runs before a scan. It recomputes the strict ceiling for each stored
    outcome and only ever lowers it. Upgrades are the scan's job.
 3. **Reply stage** (`reply_stage.credit_first_reply`) labels sends in order and credits the
@@ -43,7 +48,10 @@ flowchart TD
    exists, new boxes are appended after it; stored boxes, including operator edits, are kept
    as they are. The last box says who we are waiting on.
 5. **Stage** (`scanner.stage_from_evidence`). The evidence ladder (reached out, replied,
-   meeting) plus deal flags from the journey (referral, proposal, closed). Combined with the
+   meeting) plus deal flags from the journey (proposal, closed). A referral is credited to the
+   person referred: the journey box carries the referee's address (kept only if it appears
+   verbatim in the contact's message), and `scan_all` puts that person in the Referrals stage,
+   keyed by email so they are counted once. The referrer keeps their own stage. Combined with the
    stored stage through `stages.upgrade`, so a scan never lowers a stage.
 6. **Momentum** (`momentum.MomentumLog`). Each reached-out, replied and meeting event is
    appended with the day it happened and the time it was detected. A reply or meeting is
@@ -55,12 +63,18 @@ flowchart TD
 
 ## Storage
 
-SQLite (in memory by default) for the momentum log and reports. Contact state is a plain
-dataclass; in production it lives in Postgres.
+SQLite (in memory) for the momentum log and reports here. In production the log is an
+append-only table in Supabase Postgres with a unique index, written through
+`adapters/supabase_momentum.py`. The scan runs nightly as a scheduled job on DigitalOcean
+App Platform (`scripts/nightly_scan.py`).
 
 ## External services
 
 | Interface | Mock | Real |
 |---|---|---|
-| `evidence.Mailbox` | `mailbox.FixtureMailbox` (JSON fixtures) | Gmail + Calendar, read-only scopes |
-| `llm.LLMClient` | `llm.MockLLM` (keyword rules) | `llm.AnthropicLLM` if `ANTHROPIC_API_KEY` is set |
+| `evidence.Mailbox` | `mailbox.FixtureMailbox` (JSON fixtures) | `adapters/google_workspace.py`: Gmail API + Google Calendar API, read-only scopes |
+| `llm.LLMClient` | `llm.MockLLM` (keyword rules) | `adapters/claude_sonnet.py`: Anthropic Messages API, Claude Sonnet |
+| momentum store | `momentum.MomentumLog` (SQLite) | `adapters/supabase_momentum.py`: Supabase PostgREST |
+
+The mock is always the default. Real adapters are used only when `OUTCOME_ATTRIBUTION_LIVE=1`
+and their keys are set, and tests block the network.
