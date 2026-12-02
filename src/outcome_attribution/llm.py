@@ -40,6 +40,7 @@ def extract_last_json(text: str) -> Optional[Dict[str, Any]]:
         i = end
 
 
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 _LINE = re.compile(r"^\[(\d+)\] (\S+) \| (client|contact) \| (.*)$")
 
 # Keyword rules for the mock. Order matters: the first rule that matches wins.
@@ -85,7 +86,11 @@ class MockLLM:
             if actor == "contact":
                 seen_contact = True
             if key:
-                phases.append({"key": key, "start": idx, "end": idx, "summary": _summary(raw)})
+                phase = {"key": key, "start": idx, "end": idx, "summary": _summary(raw)}
+                found = _EMAIL.search(raw)
+                if key == "refer_external" and found:
+                    phase["referee"] = found.group(0)
+                phases.append(phase)
         return json.dumps({"phases": phases})
 
     @staticmethod
@@ -106,27 +111,10 @@ def _summary(text: str, max_words: int = 14) -> str:
     return (short[:1].upper() + short[1:] + ".") if short else ""
 
 
-class AnthropicLLM:
-    """Optional real adapter. Used only when ANTHROPIC_API_KEY is set."""
-
-    def __init__(self, model: Optional[str] = None) -> None:
-        import anthropic  # imported lazily so the package installs without it
-
-        self._client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-        self._model = model or os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6")
-
-    def complete(self, prompt: str) -> str:
-        """Send one prompt and return the text reply."""
-        reply = self._client.messages.create(
-            model=self._model,
-            max_tokens=2000,
-            messages=[{"role": "user", "content": prompt}],
-        )
-        return "".join(getattr(block, "text", "") for block in reply.content)
-
-
 def default_llm() -> LLMClient:
-    """The Anthropic adapter when a key is configured, otherwise the mock."""
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        return AnthropicLLM()
+    """The mock, unless OUTCOME_ATTRIBUTION_LIVE=1 and an Anthropic key are both set."""
+    if os.environ.get("OUTCOME_ATTRIBUTION_LIVE") == "1" and os.environ.get("ANTHROPIC_API_KEY"):
+        from outcome_attribution.adapters.claude_sonnet import ClaudeSonnetLLM
+
+        return ClaudeSonnetLLM()
     return MockLLM()
