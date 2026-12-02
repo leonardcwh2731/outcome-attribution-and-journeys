@@ -27,13 +27,13 @@ flowchart LR
     M[(Gmail API +<br/>Google Calendar API<br/>read-only)] --> E[Strict evidence<br/>To line, no drafts,<br/>no auto-replies,<br/>already-talking gate]
     E --> Q[QC<br/>down-only]
     E --> R[Reply-stage<br/>credit]
-    E --> J[Journey<br/>1 Claude Sonnet call<br/>per thread, append-only]
+    E --> J["Journey<br/>1 Claude Sonnet call<br/>per thread,<br/>append-only"]
     R --> S[Stage<br/>upgrade-only]
     J --> S
-    J --> F[Referrals credited<br/>to the referred person]
-    S --> L[(Append-only event log<br/>Supabase Postgres)]
+    J --> F["Referrals credited<br/>to the referred<br/>person"]
+    S --> L[("Append-only event<br/>log<br/>Supabase Postgres")]
     L --> T[Totals + arrows]
-    T --> A[Audit<br/>reports, never rewrites]
+    T --> A["Audit<br/>reports, never<br/>rewrites"]
 ```
 
 1. **Evidence** (Gmail API and Google Calendar API, read-only scopes). Outreach counts only if the client sent a real message with the contact on the

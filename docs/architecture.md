@@ -5,19 +5,19 @@ flowchart TD
     MB[(Gmail API<br/>read-only)] --> EV
     CAL[(Google Calendar API<br/>read-only)] --> EV
     C[Suggested contacts] --> EV
-    EV[evidence.gather_evidence<br/>To-line sends, genuine replies,<br/>attributable meetings,<br/>already-talking gate]
-    EV --> QC[qc.run_qc<br/>lower unsupported stored stages]
-    EV --> RS[reply_stage<br/>credit first reply to<br/>initial / follow-up 1 / 2]
-    EV --> TH[thread of sends + replies]
-    TH -->|new mail only| LLM[journey.classify_thread<br/>ONE Claude Sonnet call per thread]
-    LLM --> RULES[code rules: known keys,<br/>open on reply, one box per phase]
-    RULES --> MERGE[merge calendar meetings<br/>append-only merge with stored chart<br/>trailing state: who we wait on]
-    MERGE --> ST[stage_from_evidence + deal flags<br/>upgrade-only]
+    EV["evidence.gather_evidence<br/>To-line sends,<br/>genuine replies,<br/>attributable<br/>meetings,<br/>already-talking gate"]
+    EV --> QC["qc.run_qc<br/>lower unsupported<br/>stored stages"]
+    EV --> RS["reply_stage<br/>credit first reply<br/>to<br/>initial / follow-up<br/>1 / 2"]
+    EV --> TH["thread of sends +<br/>replies"]
+    TH -->|new mail only| LLM["journey.classify_thread<br/>ONE Claude Sonnet<br/>call per thread"]
+    LLM --> RULES["code rules: known<br/>keys,<br/>open on reply, one<br/>box per phase"]
+    RULES --> MERGE["merge calendar<br/>meetings<br/>append-only merge<br/>with stored chart<br/>trailing state: who<br/>we wait on"]
+    MERGE --> ST["stage_from_evidence<br/>+ deal flags<br/>upgrade-only"]
     RS --> ST
-    ST --> LOG[(momentum_event<br/>append-only log<br/>Supabase Postgres in prod,<br/>SQLite here)]
-    LOG --> REP[report: totals + arrows<br/>since the last report]
-    ST --> REF[referrals credited<br/>to the referred person]
-    REP --> AUD[audit: conservation,<br/>history changed, orphans<br/>reports, never rewrites]
+    ST --> LOG[("momentum_event<br/>append-only log<br/>Supabase Postgres in<br/>prod,<br/>SQLite here")]
+    LOG --> REP["report: totals +<br/>arrows<br/>since the last<br/>report"]
+    ST --> REF["referrals credited<br/>to the referred<br/>person"]
+    REP --> AUD["audit: conservation,<br/>history changed,<br/>orphans<br/>reports, never<br/>rewrites"]
 ```
 
 ## Data flow
