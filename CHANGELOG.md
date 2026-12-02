@@ -16,10 +16,11 @@ Arrows were re-derived from date columns at report time and sometimes disagreed 
 totals beside them. From 2026-08-19 events are appended at detection and both totals and
 arrows count the same rows; a reply or meeting is refused unless the contact already has an
 outreach event. On 2026-09-14 an audit was added: previous total plus arrow must equal the new
-total and past reports must still match the log. It reports and never rewrites, because a
-corrected number the client already read is worse than a flagged one.
+total and past reports must still match the log. It never rewrites a number (it may only fill
+a missing send time or tile from an independent record), because a corrected number the client
+already read is worse than a flagged one.
 
-## 2026-07-22: Journey refresh became append-only
+## 2026-07-23: Journey refresh became append-only
 An automatic refresh re-classified the whole thread and replaced the chart, silently wiping
 the operator's manual edits. Automatic refreshes now only append new phases; a full rebuild
 is a separate action that asks for confirmation.

@@ -41,7 +41,7 @@ flowchart TD
    the proof allows for each stored outcome and only ever lowers it. Raising stages is the
    scan's job.
 3. **Credit reply to the right follow-up.** Sends are labelled in order and the first real
-   reply goes to the latest send on or before it. Each contact lands in exactly one of first
+   reply goes to the latest send on or before it. Each credited contact lands in exactly one of first
    outreach, follow-up 1 or follow-up 2.
 4. **Read whole thread once, then apply the chart rules.** Only when the thread has a message
    we have not seen, the whole thread goes to Claude in one prompt. Code then enforces the
@@ -67,9 +67,10 @@ flowchart TD
 
 ## Storage
 
-SQLite (in memory) for the momentum log and reports here. In production the log is an
-append-only table in Supabase Postgres with a unique index, written through
-`adapters/supabase_momentum.py`. The scan runs nightly as a scheduled job on DigitalOcean
+SQLite (in memory) for the momentum log and reports here. In production the log is a table in
+Supabase Postgres with a unique index on (client, contact, event type, event day), written
+through `adapters/supabase_momentum.py`. Writers only add rows; the production nightly scan also
+removes rows the outcome evidence no longer supports. The scan runs nightly as a scheduled job on DigitalOcean
 App Platform (`scripts/nightly_scan.py`).
 
 ## External services

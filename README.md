@@ -47,7 +47,8 @@ flowchart LR
 2. **Lower stages proof can't support.** Stored outcomes are re-checked against that proof and
    any it cannot support are lowered.
 3. **Credit reply to the right follow-up.** The first reply goes to the latest send on or
-   before it, so the three follow-up buckets add up to the number of people who replied.
+   before it, so each credited replier sits in exactly one of the three buckets. A reply that
+   comes before any recorded send is left uncredited.
 4. **Map the journey.** The thread goes to Claude in one prompt; code enforces the structure (known
    phases, one box per real event, start on the first reply). Calendar meetings are merged in.
    Refreshes only append; the last box says who we are waiting on. A referral box carries the
@@ -58,12 +59,32 @@ flowchart LR
    here). The whole scan runs nightly as a scheduled job on DigitalOcean.
 6. **Totals and arrows, then audit.** A report shows totals and arrows since the last report;
    the audit checks that the previous total plus the arrow equals the new total and that
-   history has not changed. It reports problems and never rewrites anything.
+   history has not changed. It reports problems and never rewrites a number.
 
 More in [docs/architecture.md](docs/architecture.md).
 
+## Where this repo simplifies production
+
+- **Stages.** Production tracks more stages (first and second follow-up and bounced as their
+  own stages). This repo keeps seven.
+- **Replies and meetings.** Production's stage scan counts a genuine reply on or after the
+  suggestion date, and also credits a one-to-one calendar meeting booked after the suggestion
+  with no client email (if the contact never replied, it must be booked within 30 days of the
+  last outreach, production value). The event log still refuses a reply or meeting without an
+  outreach event. This repo requires a client send for both.
+- **Referrals.** Production finds referrals with a separate Claude Sonnet pass over new mail
+  (every name, address and quote checked word for word against the mail), not a journey box.
+  Only people who could buy or commission work count, and a referred person is counted even
+  before their address is found. This repo keys referrals by an address in a journey box.
+- **Journey rules.** Production states "one box per real event" and "ended only last" in the
+  prompt; code keeps only known phases, merges calendar meetings and adds the waiting box.
+  This repo checks all of them in code.
+- **Event log.** Writers only add rows, but production's nightly scan also removes rows the
+  outcome evidence no longer supports. The audit fills at most two missing fields from an
+  independent record (a send's time, a missing tile) and never changes a number.
+
 ## Results in production
-Running for every client of Relationship Digest. Outcome numbers in weekly and monthly client
+Running nightly for every active client of Relationship Digest. Outcome numbers in weekly and monthly client
 reports come from this process. It removed false wins caused by Cc'd threads, unsent drafts,
 auto-replies and already-live conversations, and operator edits to journeys are no longer lost
 on refresh. Client-level figures are kept private.
@@ -167,7 +188,6 @@ The audit reports. It does not touch the log or the numbers a client already saw
   [More](docs/decisions.md#5-an-event-log-not-a-re-derivation)
 
 ## What I'd do next
-- Attribute meetings booked straight from a scheduling link, with no prior email.
 - Add a confidence score per journey phase so low-confidence phases are shown for review.
 - Let the audit open a ticket with the exact rows behind each finding.
 

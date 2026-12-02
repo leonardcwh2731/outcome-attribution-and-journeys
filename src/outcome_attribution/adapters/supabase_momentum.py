@@ -1,8 +1,9 @@
 """Supabase (Postgres via PostgREST) store for the append-only momentum log.
 
 Production keeps the log in a Postgres table with a unique index on
-(client, contact, tile, event day). Inserts use `on_conflict` + `ignore-duplicates`, so a
-re-run never writes a second row and nothing is ever updated or deleted.
+(client, contact, event type, event day). Inserts use `on_conflict` + `ignore-duplicates`, so a
+re-run never writes a second row and this adapter never updates or deletes. (Production's
+nightly scan separately removes rows the outcome evidence no longer supports.)
 Env: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 """
 
