@@ -1,29 +1,30 @@
 # Architecture
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart TD
-    MB[(Gmail API<br/>read-only)] --> EV
-    CAL[(Google Calendar API<br/>read-only)] --> EV
-    C[Suggested contacts] --> EV
-    EV["evidence.gather_evidence<br/>To-line sends,<br/>genuine replies,<br/>attributable<br/>meetings,<br/>already-talking gate"]
-    EV --> QC["qc.run_qc<br/>lower unsupported<br/>stored stages"]
-    EV --> RS["reply_stage<br/>credit first reply<br/>to<br/>initial / follow-up<br/>1 / 2"]
-    EV --> TH["thread of sends +<br/>replies"]
-    TH -->|new mail only| LLM["journey.classify_thread<br/>ONE Claude Sonnet<br/>call per thread"]
-    LLM --> RULES["code rules: known<br/>keys,<br/>open on reply, one<br/>box per phase"]
-    RULES --> MERGE["merge calendar<br/>meetings<br/>append-only merge<br/>with stored chart<br/>trailing state: who<br/>we wait on"]
-    MERGE --> ST["stage_from_evidence<br/>+ deal flags<br/>upgrade-only"]
+    MB[("Read Gmail")] --> EV
+    CAL[("Read Google<br/>Calendar")] --> EV
+    C["Suggested<br/>contacts"] --> EV
+    EV["Keep only<br/>real proof"]
+    EV --> QC["Lower stages<br/>proof can't<br/>support"]
+    EV --> RS["Credit reply<br/>to the right<br/>follow-up"]
+    EV --> TH["Thread of<br/>sends and<br/>replies"]
+    TH -->|"new mail<br/>only"| LLM["Read whole<br/>thread once<br/>(Claude)"]
+    LLM --> RULES["Apply the<br/>chart rules"]
+    RULES --> MERGE["Add meetings<br/>to the chart"]
+    MERGE --> ST["Move stage<br/>up only"]
     RS --> ST
-    ST --> LOG[("momentum_event<br/>append-only log<br/>Supabase Postgres in<br/>prod,<br/>SQLite here")]
-    LOG --> REP["report: totals +<br/>arrows<br/>since the last<br/>report"]
-    ST --> REF["referrals credited<br/>to the referred<br/>person"]
-    REP --> AUD["audit: conservation,<br/>history changed,<br/>orphans<br/>reports, never<br/>rewrites"]
+    ST --> LOG[("Add to the<br/>event log<br/>(Supabase)")]
+    LOG --> REP["Totals and<br/>arrows since<br/>last report"]
+    ST --> REF["Credit the<br/>referred<br/>person"]
+    REP --> AUD["Audit only,<br/>never<br/>rewrite"]
 ```
 
 ## Data flow
 
-1. **Evidence.** `evidence.gather_evidence` reads every message and event that involves one
-   contact and keeps only what the strict rules accept:
+1. **Keep only real proof.** Every message and event that involves one
+   contact is read, and only what the strict rules accept is kept:
    - a **send** is a message from the client, not a draft, with the contact on the **To**
      line (Cc and Bcc never count);
    - a **reply** is a message from the contact, after our first send, that is not a bounce,
@@ -31,35 +32,38 @@ flowchart TD
    - a **meeting** is a calendar event with the contact, created on or after the suggestion
      and not cancelled. If the contact never replied, a call with guests from 2 or more other
      organisations is someone else's group call and does not count;
-   - the **already-talking gate** fires if the contact wrote to the client in the 45 days
+   - the **already-talking check** fires if the contact wrote to the client in the 45 days
      before the suggestion. Nothing after that is credited.
 
-   The 45-day window, the 2-organisation group gate, the auto-reply subject markers and the
+   The 45-day window, the 2-organisation group rule, the auto-reply subject markers and the
    bounce senders are the production values.
-2. **QC** (`qc.run_qc`) runs before a scan. It recomputes the strict ceiling for each stored
-   outcome and only ever lowers it. Upgrades are the scan's job.
-3. **Reply stage** (`reply_stage.credit_first_reply`) labels sends in order and credits the
-   first genuine reply to the latest send on or before it. Each contact lands in exactly one
-   of initial, follow-up 1 or follow-up 2.
-4. **Journey** (`journey.classifier`). Only when the thread has a message we have not seen,
-   the whole thread goes to the LLM in one prompt. Code then enforces the rules: known phase
-   keys, the chart opens on the first reply, repeats fold into one box, "ended" only last.
-   Calendar meetings the emails never mention are inserted at their date. If a chart already
-   exists, new boxes are appended after it; stored boxes, including operator edits, are kept
-   as they are. The last box says who we are waiting on.
-5. **Stage** (`scanner.stage_from_evidence`). The evidence ladder (reached out, replied,
-   meeting) plus deal flags from the journey (proposal, closed). A referral is credited to the
-   person referred: the journey box carries the referee's address (kept only if it appears
-   verbatim in the contact's message), and `scan_all` puts that person in the Referrals stage,
-   keyed by email so they are counted once. The referrer keeps their own stage. Combined with the
-   stored stage through `stages.upgrade`, so a scan never lowers a stage.
-6. **Momentum** (`momentum.MomentumLog`). Each reached-out, replied and meeting event is
-   appended with the day it happened and the time it was detected. A reply or meeting is
-   refused unless that contact already has a reached-out event. A report shows totals of
-   distinct contacts known at report time and arrows for contacts first seen since the last
-   report.
-7. **Audit** (`audit.audit`). Re-checks every stored report against the log and returns
-   findings. It never edits the log or a report.
+2. **Lower stages proof can't support.** Runs before a scan. It works out the highest stage
+   the proof allows for each stored outcome and only ever lowers it. Raising stages is the
+   scan's job.
+3. **Credit reply to the right follow-up.** Sends are labelled in order and the first real
+   reply goes to the latest send on or before it. Each contact lands in exactly one of first
+   outreach, follow-up 1 or follow-up 2.
+4. **Read whole thread once, then apply the chart rules.** Only when the thread has a message
+   we have not seen, the whole thread goes to Claude in one prompt. Code then enforces the
+   rules: known phases only, the chart opens on the first reply, repeats fold into one box,
+   "ended" only last.
+5. **Add meetings to the chart.** Calendar meetings the emails never mention are
+   inserted at their date. If a chart already exists, new boxes are added after it; stored
+   boxes, including hand edits, are kept as they are. The last box says who we are waiting on.
+6. **Move stage up only.** The proof ladder (reached out, replied, meeting) plus deal markers
+   from the journey (proposal, closed). Combined with the stored stage so a scan never lowers
+   a stage.
+7. **Credit the referred person.** The journey box carries the referred person's address
+   (kept only if it appears word for word in the contact's message), and that person goes into
+   the Referrals stage, matched by email so they are counted once. The referrer keeps their
+   own stage.
+8. **Add to the event log.** Each reached-out, replied and meeting event is added with the day
+   it happened and the time it was detected. A reply or meeting is refused unless that contact
+   already has a reached-out event.
+9. **Totals and arrows since last report.** Totals count distinct contacts known at report
+   time; arrows count contacts first seen since the last report.
+10. **Audit only, never rewrite.** Re-checks every stored report against the log and
+    lists what it finds. It never edits the log or a report.
 
 ## Storage
 

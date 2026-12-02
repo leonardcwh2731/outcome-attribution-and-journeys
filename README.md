@@ -23,38 +23,42 @@ A single "replied" label also hid how each relationship actually unfolded.
 
 ## How it works
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart LR
-    M[(Gmail API +<br/>Google Calendar API<br/>read-only)] --> E[Strict evidence<br/>To line, no drafts,<br/>no auto-replies,<br/>already-talking gate]
-    E --> Q[QC<br/>down-only]
-    E --> R[Reply-stage<br/>credit]
-    E --> J["Journey<br/>1 Claude Sonnet call<br/>per thread,<br/>append-only"]
-    R --> S[Stage<br/>upgrade-only]
+    M[("Read Gmail<br/>and Google<br/>Calendar")] --> E["Keep only<br/>real proof"]
+    E --> Q["Lower stages<br/>proof can't<br/>support"]
+    E --> R["Credit reply<br/>to the right<br/>follow-up"]
+    E --> J["Map the<br/>journey<br/>(Claude)"]
+    R --> S["Move stage<br/>up only"]
     J --> S
-    J --> F["Referrals credited<br/>to the referred<br/>person"]
-    S --> L[("Append-only event<br/>log<br/>Supabase Postgres")]
-    L --> T[Totals + arrows]
-    T --> A["Audit<br/>reports, never<br/>rewrites"]
+    J --> F["Credit the<br/>referred<br/>person"]
+    S --> L[("Add to the<br/>event log<br/>(Supabase)")]
+    L --> T["Totals and<br/>arrows"]
+    T --> A["Audit only,<br/>never<br/>rewrite"]
 ```
 
-1. **Evidence** (Gmail API and Google Calendar API, read-only scopes). Outreach counts only if the client sent a real message with the contact on the
+1. **Keep only real proof** (Gmail and Google Calendar, read-only access). Outreach counts only if the client sent a real message with the contact on the
    To line. Drafts never count. A reply must come from the contact after our send and must not
    be an auto-reply or bounce. A calendar meeting counts if it is with the contact, booked after
    the suggestion and not cancelled; if the contact never replied, a call with guests from two
    or more other organisations is someone else's group call and does not count. If the contact had written to the
    client in the 45 days before the suggestion, it is an existing conversation, not a
    reconnection.
-2. **QC** re-checks stored outcomes against that evidence and lowers any it cannot support.
-3. **Reply stage.** The first reply goes to the latest send on or before it, so the three
-   follow-up buckets add up to the number of people who replied.
-4. **Journey.** The thread goes to Claude Sonnet in one prompt; code enforces the structure (known
+2. **Lower stages proof can't support.** Stored outcomes are re-checked against that proof and
+   any it cannot support are lowered.
+3. **Credit reply to the right follow-up.** The first reply goes to the latest send on or
+   before it, so the three follow-up buckets add up to the number of people who replied.
+4. **Map the journey.** The thread goes to Claude in one prompt; code enforces the structure (known
    phases, one box per real event, start on the first reply). Calendar meetings are merged in.
    Refreshes only append; the last box says who we are waiting on. A referral box carries the
-   referred person's address, which must appear verbatim in the mail; that person goes into the
+   referred person's address, which must appear word for word in the mail; that person goes into the
    Referrals stage.
-5. **Momentum.** Events go into an append-only log (a Supabase Postgres table in production,
-   SQLite here). The whole scan runs nightly as a scheduled job on DigitalOcean. A report shows totals and arrows since the
-   last report; the audit checks `previous total + arrow == new total` and that history has
-   not changed.
+5. **Move stage up only, then add to the event log.** A scan never lowers a stage. Events go
+   into a log that is only ever added to (a Supabase table in production, a local database
+   here). The whole scan runs nightly as a scheduled job on DigitalOcean.
+6. **Totals and arrows, then audit.** A report shows totals and arrows since the last report;
+   the audit checks that the previous total plus the arrow equals the new total and that
+   history has not changed. It reports problems and never rewrites anything.
 
 More in [docs/architecture.md](docs/architecture.md).
 
