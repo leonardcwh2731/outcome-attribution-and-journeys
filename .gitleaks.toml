@@ -1,0 +1,4 @@
+title = "outcome-attribution gitleaks config"
+
+[extend]
+useDefault = true
