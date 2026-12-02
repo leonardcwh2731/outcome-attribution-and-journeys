@@ -1,0 +1,492 @@
+{
+  "client_email": "founder@example.com",
+  "messages": [
+    {
+      "id": "m-01-00",
+      "thread_id": "t-01",
+      "subject": "Catching up",
+      "body": "It has been a while. Would love to hear what you are working on.",
+      "sent_at": "2026-03-03T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "david.shaw@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-01-01",
+      "thread_id": "t-01",
+      "subject": "Re: Catching up",
+      "body": "Great to hear from you! Things are busy here, a new launch.",
+      "sent_at": "2026-03-05T15:00:00",
+      "from": "david.shaw@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-01-02",
+      "thread_id": "t-01",
+      "subject": "Catching up",
+      "body": "Congrats on the launch. Happy to share a few ideas any time.",
+      "sent_at": "2026-03-06T09:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "david.shaw@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-01-03",
+      "thread_id": "t-01",
+      "subject": "Re: Catching up",
+      "body": "Could we grab time next week to talk about a project?",
+      "sent_at": "2026-03-27T09:00:00",
+      "from": "david.shaw@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-02-00",
+      "thread_id": "t-02",
+      "subject": "Catching up",
+      "body": "Saw the news about your team. How are things going?",
+      "sent_at": "2026-03-03T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "william.heath@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-02-01",
+      "thread_id": "t-02",
+      "subject": "Catching up",
+      "body": "Following up in case this got buried.",
+      "sent_at": "2026-03-17T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "william.heath@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-02-02",
+      "thread_id": "t-02",
+      "subject": "Re: Catching up",
+      "body": "Sorry, I was travelling. Yes, let's reconnect soon.",
+      "sent_at": "2026-03-19T11:00:00",
+      "from": "william.heath@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-03-00",
+      "thread_id": "t-03",
+      "subject": "Catching up",
+      "body": "Quick hello after a long time.",
+      "sent_at": "2026-03-03T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "curtis.walker@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-03-01",
+      "thread_id": "t-03",
+      "subject": "Catching up",
+      "body": "Bumping this up.",
+      "sent_at": "2026-03-17T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "curtis.walker@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-03-02",
+      "thread_id": "t-03",
+      "subject": "Catching up",
+      "body": "Last nudge from me, hope all is well.",
+      "sent_at": "2026-03-31T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "curtis.walker@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-03-03",
+      "thread_id": "t-03",
+      "subject": "Re: Catching up",
+      "body": "Thanks for the persistence, good timing actually.",
+      "sent_at": "2026-04-01T16:00:00",
+      "from": "curtis.walker@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-04-00",
+      "thread_id": "t-04",
+      "subject": "Industry update",
+      "body": "Looping a few people on this industry update.",
+      "sent_at": "2026-03-04T11:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "kimberly.cross@example.com"
+      ],
+      "cc": [
+        "carolyn.hawkins@example.com"
+      ]
+    },
+    {
+      "id": "m-05-00",
+      "thread_id": "t-05",
+      "subject": "Catching up",
+      "body": "Hi, it has been ages. Coffee soon?",
+      "sent_at": "2026-03-04T11:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "kayla.potter@example.com"
+      ],
+      "cc": [],
+      "labels": [
+        "DRAFT"
+      ]
+    },
+    {
+      "id": "m-06-00",
+      "thread_id": "t-06",
+      "subject": "Catching up",
+      "body": "Hope the year is off to a good start.",
+      "sent_at": "2026-03-03T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "brenda.allen@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-06-01",
+      "thread_id": "t-06",
+      "subject": "Automatic reply: Catching up",
+      "body": "I am away until the 20th with limited access to email.",
+      "sent_at": "2026-03-03T10:00:00",
+      "from": "brenda.allen@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": [],
+      "headers": {
+        "Auto-Submitted": "auto-replied"
+      }
+    },
+    {
+      "id": "m-07-00",
+      "thread_id": "t-07",
+      "subject": "Catching up",
+      "body": "Long time no talk. Are you still with the team?",
+      "sent_at": "2026-03-03T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "christina.rodriguez@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-07-01",
+      "thread_id": "t-07",
+      "subject": "Delivery Status Notification",
+      "body": "Delivery failed: the address was not found. Recipient: christina.rodriguez@example.com",
+      "sent_at": "2026-03-03T10:00:00",
+      "from": "mailer-daemon@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-08-00",
+      "thread_id": "t-08",
+      "subject": "Catching up",
+      "body": "Would be great to catch up on what you are planning this year.",
+      "sent_at": "2026-03-03T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "lisa.cole@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-08-01",
+      "thread_id": "t-08",
+      "subject": "Re: Catching up",
+      "body": "Yes! Could we grab time next week?",
+      "sent_at": "2026-03-04T14:00:00",
+      "from": "lisa.cole@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-09-00",
+      "thread_id": "t-09",
+      "subject": "Catching up",
+      "body": "Your new campaign looks great. Any video needs this spring?",
+      "sent_at": "2026-03-03T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "lisa.jennings@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-09-01",
+      "thread_id": "t-09",
+      "subject": "Re: Catching up",
+      "body": "Funny you ask, we have a brief coming. Can you share a ballpark?",
+      "sent_at": "2026-03-04T12:00:00",
+      "from": "lisa.jennings@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-09-02",
+      "thread_id": "t-09",
+      "subject": "Catching up",
+      "body": "Rough range is 30 to 45k depending on scope.",
+      "sent_at": "2026-03-05T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "lisa.jennings@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-09-04",
+      "thread_id": "t-09",
+      "subject": "Catching up",
+      "body": "Proposal attached for the spring launch, quote attached as well.",
+      "sent_at": "2026-03-14T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "lisa.jennings@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-09-05",
+      "thread_id": "t-09",
+      "subject": "Re: Catching up",
+      "body": "Looks good, but the budget is tight. Any discount possible?",
+      "sent_at": "2026-03-17T11:00:00",
+      "from": "lisa.jennings@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-09-06",
+      "thread_id": "t-09",
+      "subject": "Catching up",
+      "body": "Revised proposal attached with a lighter edit package.",
+      "sent_at": "2026-03-18T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "lisa.jennings@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-09-07",
+      "thread_id": "t-09",
+      "subject": "Re: Catching up",
+      "body": "We're in. Let's do it and kick off next month.",
+      "sent_at": "2026-03-22T13:00:00",
+      "from": "lisa.jennings@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-10-00",
+      "thread_id": "t-10",
+      "subject": "Catching up",
+      "body": "Thinking of you, how is the new role?",
+      "sent_at": "2026-03-03T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "erin.clark@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-10-01",
+      "thread_id": "t-10",
+      "subject": "Re: Catching up",
+      "body": "Loving it! Not my budget, but you should talk to my colleague.",
+      "sent_at": "2026-03-06T09:00:00",
+      "from": "erin.clark@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-10-02",
+      "thread_id": "t-10",
+      "subject": "Re: Catching up",
+      "body": "Looping in the person who runs brand partnerships.",
+      "sent_at": "2026-03-06T10:00:00",
+      "from": "erin.clark@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-11-00",
+      "thread_id": "t-11",
+      "subject": "Catching up",
+      "body": "Any projects on the horizon this quarter?",
+      "sent_at": "2026-03-03T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "john.whitney@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-11-01",
+      "thread_id": "t-11",
+      "subject": "Re: Catching up",
+      "body": "Possibly, we are scoping a product film.",
+      "sent_at": "2026-03-04T10:00:00",
+      "from": "john.whitney@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-11-02",
+      "thread_id": "t-11",
+      "subject": "Catching up",
+      "body": "Proposal attached based on what you described.",
+      "sent_at": "2026-03-07T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "john.whitney@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-11-03",
+      "thread_id": "t-11",
+      "subject": "Re: Catching up",
+      "body": "Thanks, we decided to go with another vendor this time.",
+      "sent_at": "2026-03-21T10:00:00",
+      "from": "john.whitney@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-12-00",
+      "thread_id": "t-12",
+      "subject": "Re: Catching up",
+      "body": "Following up on the invoice from last month.",
+      "sent_at": "2026-02-10T10:00:00",
+      "from": "sarah.trujillo@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-12-01",
+      "thread_id": "t-12",
+      "subject": "Catching up",
+      "body": "Circling back on the project we discussed.",
+      "sent_at": "2026-03-03T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "sarah.trujillo@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-12-02",
+      "thread_id": "t-12",
+      "subject": "Re: Catching up",
+      "body": "Yes, still on track, will confirm Friday.",
+      "sent_at": "2026-03-04T11:00:00",
+      "from": "sarah.trujillo@example.com",
+      "to": [
+        "founder@example.com"
+      ],
+      "cc": []
+    },
+    {
+      "id": "m-13-00",
+      "thread_id": "t-13",
+      "subject": "Catching up",
+      "body": "Hope all is well, would love to reconnect.",
+      "sent_at": "2026-03-03T10:00:00",
+      "from": "founder@example.com",
+      "to": [
+        "yvonne.palmer@example.com"
+      ],
+      "cc": []
+    }
+  ],
+  "events": [
+    {
+      "id": "m-08-02",
+      "title": "Catch up",
+      "attendees": [
+        "founder@example.com",
+        "lisa.cole@example.com"
+      ],
+      "created_at": "2026-03-05T09:00:00",
+      "start": "2026-03-10T15:00:00",
+      "online": true
+    },
+    {
+      "id": "m-09-03",
+      "title": "Catch up",
+      "attendees": [
+        "founder@example.com",
+        "lisa.jennings@example.com"
+      ],
+      "created_at": "2026-03-06T09:00:00",
+      "start": "2026-03-08T15:00:00",
+      "online": false
+    },
+    {
+      "id": "m-13-01",
+      "title": "Monthly industry roundtable",
+      "attendees": [
+        "founder@example.com",
+        "yvonne.palmer@example.com"
+      ],
+      "created_at": "2025-12-02T09:00:00",
+      "start": "2026-03-07T09:00:00",
+      "online": true
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "pk": "contact-01",
+    "name": "David Shaw",
+    "emails": [
+      "david.shaw@example.com"
+    ],
+    "scenario": "replied_initial",
+    "suggested_on": "2026-03-02"
+  },
+  {
+    "pk": "contact-02",
+    "name": "William Heath",
+    "emails": [
+      "william.heath@example.com"
+    ],
+    "scenario": "replied_follow_up_1",
+    "suggested_on": "2026-03-02"
+  },
+  {
+    "pk": "contact-03",
+    "name": "Curtis Walker",
+    "emails": [
+      "curtis.walker@example.com"
+    ],
+    "scenario": "replied_follow_up_2",
+    "suggested_on": "2026-03-02"
+  },
+  {
+    "pk": "contact-04",
+    "name": "Carolyn Hawkins",
+    "emails": [
+      "carolyn.hawkins@example.com"
+    ],
+    "scenario": "cc_only",
+    "suggested_on": "2026-03-02"
+  },
+  {
+    "pk": "contact-05",
+    "name": "Kayla Potter",
+    "emails": [
+      "kayla.potter@example.com"
+    ],
+    "scenario": "draft_only",
+    "suggested_on": "2026-03-02"
+  },
+  {
+    "pk": "contact-06",
+    "name": "Brenda Allen",
+    "emails": [
+      "brenda.allen@example.com"
+    ],
+    "scenario": "out_of_office",
+    "suggested_on": "2026-03-02"
+  },
+  {
+    "pk": "contact-07",
+    "name": "Christina Rodriguez",
+    "emails": [
+      "christina.rodriguez@example.com"
+    ],
+    "scenario": "bounced",
+    "suggested_on": "2026-03-02"
+  },
+  {
+    "pk": "contact-08",
+    "name": "Lisa Cole",
+    "emails": [
+      "lisa.cole@example.com"
+    ],
+    "scenario": "meeting",
+    "suggested_on": "2026-03-02"
+  },
+  {
+    "pk": "contact-09",
+    "name": "Lisa Jennings",
+    "emails": [
+      "lisa.jennings@example.com"
+    ],
+    "scenario": "proposal_won",
+    "suggested_on": "2026-03-02"
+  },
+  {
+    "pk": "contact-10",
+    "name": "Erin Clark",
+    "emails": [
+      "erin.clark@example.com"
+    ],
+    "scenario": "referral",
+    "suggested_on": "2026-03-02"
+  },
+  {
+    "pk": "contact-11",
+    "name": "John Whitney",
+    "emails": [
+      "john.whitney@example.com"
+    ],
+    "scenario": "proposal_lost",
+    "suggested_on": "2026-03-02"
+  },
+  {
+    "pk": "contact-12",
+    "name": "Sarah Trujillo",
+    "emails": [
+      "sarah.trujillo@example.com"
+    ],
+    "scenario": "already_talking",
+    "suggested_on": "2026-03-02"
+  },
+  {
+    "pk": "contact-13",
+    "name": "Yvonne Palmer",
+    "emails": [
+      "yvonne.palmer@example.com"
+    ],
+    "scenario": "standing_meeting",
+    "suggested_on": "2026-03-02"
+  },
+  {
+    "pk": "contact-14",
+    "name": "Charles Peterson",
+    "emails": [
+      "charles.peterson@example.com"
+    ],
+    "scenario": "silent",
+    "suggested_on": "2026-03-02"
+  }
+]
