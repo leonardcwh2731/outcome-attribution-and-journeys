@@ -77,7 +77,7 @@ App Platform (`scripts/nightly_scan.py`).
 
 | Interface | Mock | Real |
 |---|---|---|
-| `evidence.Mailbox` | `mailbox.FixtureMailbox` (JSON fixtures) | `adapters/google_workspace.py`: Gmail API + Google Calendar API, read-only scopes |
+| `evidence.Mailbox` | `mailbox.FixtureMailbox` (JSON fixtures) | `adapters/google_workspace.py`: Gmail API + Google Calendar API, Google OAuth verified for restricted scopes (read-only) |
 | `llm.LLMClient` | `llm.MockLLM` (keyword rules) | `adapters/claude_sonnet.py`: Anthropic Messages API, Claude Sonnet |
 | momentum store | `momentum.MomentumLog` (SQLite) | `adapters/supabase_momentum.py`: Supabase PostgREST |
 

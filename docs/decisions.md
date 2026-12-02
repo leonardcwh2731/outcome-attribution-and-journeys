@@ -43,7 +43,7 @@ and in the momentum log. Otherwise a contact who simply wrote in would count as 
 the suggestion.
 **Trade-off:** a meeting the contact booked straight from a calendar link, with no email from
 the client, is not counted in this version. Production's stage scan does credit such a one-to-one
-booking (within 30 days of the last outreach when there was no reply); its event log still
+booking (made soon after the last outreach when there was no reply); its event log still
 requires an outreach event first.
 
 ## 7. A referral belongs to the person referred

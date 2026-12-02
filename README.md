@@ -69,8 +69,8 @@ More in [docs/architecture.md](docs/architecture.md).
   own stages). This repo keeps seven.
 - **Replies and meetings.** Production's stage scan counts a genuine reply on or after the
   suggestion date, and also credits a one-to-one calendar meeting booked after the suggestion
-  with no client email (if the contact never replied, it must be booked within 30 days of the
-  last outreach, production value). The event log still refuses a reply or meeting without an
+  with no client email (if the contact never replied, it must be booked soon after the last
+  outreach). The event log still refuses a reply or meeting without an
   outreach event. This repo requires a client send for both.
 - **Referrals.** Production finds referrals with a separate Claude Sonnet pass over new mail
   (every name, address and quote checked word for word against the mail), not a journey box.
@@ -192,7 +192,7 @@ The audit reports. It does not touch the log or the numbers a client already saw
 - Let the audit open a ticket with the exact rows behind each finding.
 
 ## Stack
-Python 3.9+, Gmail API and Google Calendar API (read-only scopes), Anthropic Claude Sonnet
+Python 3.9+, Gmail API and Google Calendar API (Google OAuth, verified for restricted scopes; read-only Gmail and Calendar), Anthropic Claude Sonnet
 (journey classification), Supabase Postgres (append-only momentum log; SQLite in this repo),
 DigitalOcean App Platform scheduled job (nightly scan), pytest, ruff, GitHub Actions.
 Mocks are the default, so the demo and tests need no keys and no network.
